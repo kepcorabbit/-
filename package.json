@@ -1,0 +1,9 @@
+{
+  "name": "scalpit-academy",
+  "private": true,
+  "type": "module",
+  "description": "스칼프잇 아카데미 원데이 세미나 랜딩 + 신청 접수 + 관리자",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.0"
+  }
+}

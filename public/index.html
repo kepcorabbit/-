@@ -34,7 +34,7 @@ h2 em{font-style:normal;color:var(--red)}
 /* 히어로 */
 .hero{position:relative;padding:0;overflow:hidden}
 .hero .media{position:relative;aspect-ratio:4/5;background:#000}
-.hero .media img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.hero .media img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:.85}
 .hero .media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,9,.25) 0%,rgba(11,9,9,0) 30%,rgba(11,9,9,.55) 65%,var(--bg) 100%)}
 .hero .brand{position:absolute;top:18px;left:22px;z-index:2;font-weight:800;font-size:15px;letter-spacing:.06em}
 .hero .brand small{display:block;font-size:10px;letter-spacing:.3em;color:var(--mut);font-weight:600}
@@ -69,7 +69,8 @@ h2 em{font-style:normal;color:var(--red)}
 .step i{font-style:normal;font-weight:900;color:var(--red);font-size:20px;line-height:1.3}
 .step b{display:block;font-size:17px;font-weight:800}
 .step span{display:block;font-size:14px;color:var(--mut);margin-top:2px}
-.photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.lec{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;border-radius:12px;margin-top:20px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .photos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
 .check{margin-top:20px;display:grid;gap:8px}
 .check li{list-style:none;padding-left:26px;position:relative;font-weight:600}
@@ -153,7 +154,7 @@ footer b{color:var(--ink);font-size:15px;letter-spacing:.06em}
 <section class="hero">
   <div class="media">
     <div class="brand">Scálpit<small>ACADEMY</small></div>
-    <img src="/img/class-live.webp" alt="원데이 세미나 수업 현장" fetchpriority="high">
+    <img src="/img/hero-teach.jpg" alt="실습 중 손 위치를 교정하는 장면" fetchpriority="high">
   </div>
   <div class="copy" id="heroCard">
     <span class="badge">헤드스파 원데이 세미나 · 1월</span>
@@ -201,6 +202,7 @@ footer b{color:var(--ink);font-size:15px;letter-spacing:.06em}
     <div class="step"><i>05</i><div><b>2인 1조 실습</b><span>손 위치 · 압 · 각도 · 리듬 1:1 교정</span></div></div>
     <div class="step"><i>06</i><div><b>다음 단계 로드맵 · 수료</b><span>수료증 · 단체사진 · 자유 Q&amp;A</span></div></div>
   </div>
+  <img class="lec" src="/img/lecture.jpg" alt="원데이 세미나 이론 강의 장면" loading="lazy">
   <div class="photos">
     <img src="/img/practice.webp" alt="2인 1조 실습 장면" loading="lazy">
     <img src="/img/scope.webp" alt="두피 진단기 화면" loading="lazy">

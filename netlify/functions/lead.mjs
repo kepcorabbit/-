@@ -2,6 +2,8 @@
 import { leads, json, allLeads, clip } from "../lib/store.mjs";
 import { SESSIONS, EXTRA_SESSIONS } from "../lib/config.mjs";
 
+const PURPOSES = ["기술 습득", "취업", "1인샵 창업", "헤드스파 창업", "아직 모르겠음"];
+
 export default async (req) => {
   if (req.method !== "POST") return json({ ok: false, message: "허용되지 않는 요청이에요." }, 405);
   let b;
@@ -30,6 +32,7 @@ export default async (req) => {
   const lead = {
     id, name, phone, session,
     slot: "", status: "new", note: "",
+    purpose: PURPOSES.includes(b.purpose) ? b.purpose : "",
     marketing: !!b.marketing,
     consentAt: now,
     origin: clip(b.origin, 20), variant: clip(b.variant, 20),

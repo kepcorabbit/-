@@ -6,7 +6,7 @@
 | 주소 | 내용 |
 |---|---|
 | `/` , `/academy` | 랜딩페이지 (예전 광고 링크 `/academy?utm_...` 도 그대로 열림) |
-| `/admin` , `/academy/admin` | 신청 관리 (비밀번호 로그인) |
+| `/admin` , `/academy/admin` | 신청 관리 (기존 scalpitform 관리자 화면을 그대로 옮김, 비밀번호 로그인) |
 | `POST /api/academy/lead` | 신청서 접수 |
 | `GET /api/academy/leads` · `PATCH /api/academy/leads/:id` | 관리자 전용 (헤더 `x-admin-password`) |
 
@@ -22,7 +22,7 @@
 ## 회차 바꿀 때 (3곳)
 - `netlify/lib/config.mjs` 의 `SESSIONS` (서버가 받는 날짜)
 - `public/index.html` 의 날짜 문구와 `name="session"` 버튼
-- `public/admin/index.html` 의 `SESSIONS`, `CAP`(정원)
+- `public/admin/index.html` 의 `SES`·`SLOT`·`SEAT_KEYS`·날짜 필터 옵션, `CAP`(정원)
 
 ## 추적
 - Meta 픽셀 `1579180356818876` PageView / 신청 완료 시 `Lead`

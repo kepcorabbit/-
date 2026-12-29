@@ -114,6 +114,7 @@ legend,.lbl{display:block;font-size:14px;font-weight:800;margin-bottom:8px}
 .agree input{width:20px;height:20px;margin-top:1px;accent-color:var(--red);flex:none}
 .agree details{font-size:13px;color:#6d6258;margin-left:29px}
 .agree summary{cursor:pointer;text-decoration:underline}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pills label{position:relative}.pills input{position:absolute;opacity:0}.pills span{display:block;border:1.5px solid #cbbfae;background:#fff;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:700;cursor:pointer}.pills input:checked+span{background:#1a1512;color:#fff;border-color:#1a1512}.pills input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{color:var(--red-d);font-weight:700;font-size:14px;min-height:20px;margin-top:14px}
 .apply .btn{margin-top:6px}
@@ -248,10 +249,13 @@ footer b{color:var(--ink);font-size:15px;letter-spacing:.06em}
       </fieldset>
       <div class="field"><label class="lbl" for="b-name">성함</label><input id="b-name" name="name" autocomplete="name" placeholder="홍길동"></div>
       <div class="field"><label class="lbl" for="b-phone">연락처</label><input id="b-phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" data-phone></div>
+      <fieldset class="field"><legend>헤드스파를 어떻게 활용하고 싶나요? <span style="font-weight:500;color:#8a7d70">(선택)</span></legend>
+        <div class="pills"><label><input type="radio" name="purpose" value="기술 습득"><span>기술 습득</span></label><label><input type="radio" name="purpose" value="취업"><span>취업</span></label><label><input type="radio" name="purpose" value="1인샵 창업"><span>1인샵 창업</span></label><label><input type="radio" name="purpose" value="헤드스파 창업"><span>헤드스파 창업</span></label><label><input type="radio" name="purpose" value="아직 모르겠음"><span>아직 모르겠음</span></label></div>
+      </fieldset>
       <div class="hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="agree">
         <label><input type="checkbox" name="consent" value="1"> <span>[필수] 신청 확인과 안내 연락을 위한 개인정보 수집·이용에 동의합니다.</span></label>
-        <details><summary>수집 내용 보기</summary>수집 항목: 성함, 연락처, 희망 날짜 · 목적: 원데이 세미나 신청 확인과 안내 연락 · 보관: 세미나 종료 후 3개월 뒤 파기. 동의를 거부할 수 있으나 신청이 제한됩니다.</details>
+        <details><summary>수집 내용 보기</summary>수집 항목: 성함, 연락처, 희망 날짜, 활용 목적(선택) · 목적: 원데이 세미나 신청 확인과 안내 연락 · 보관: 세미나 종료 후 3개월 뒤 파기. 동의를 거부할 수 있으나 신청이 제한됩니다.</details>
         <label><input type="checkbox" name="marketing" value="1"> <span>[선택] 스칼프잇 교육 일정·소식 안내를 받겠습니다.</span></label>
       </div>
       <p class="err" role="alert"></p>
@@ -347,7 +351,7 @@ footer b{color:var(--ink);font-size:15px;letter-spacing:.06em}
       if(name.length<2){err.textContent='성함을 입력해 주세요.';$('[name=name]',form).focus();return}
       if(!/^01[016789]\d{7,8}$/.test(phone)){err.textContent='연락처를 010-0000-0000 형식으로 입력해 주세요.';$('[name=phone]',form).focus();return}
       if(!f.get('consent')){err.textContent='개인정보 수집·이용에 동의해 주세요.';return}
-      var body={name:name,phone:phone,session:f.get('session')||'0105',purpose:'',marketing:!!f.get('marketing'),consent:true,
+      var body={name:name,phone:phone,session:f.get('session')||'0105',purpose:f.get('purpose')||'',marketing:!!f.get('marketing'),consent:true,
         origin:form.getAttribute('data-origin'),variant:variant,website:f.get('website')||'',attr:attr,landing:location.pathname+location.search};
       btn.disabled=true; var label=btn.textContent; btn.textContent='접수 중…';
       var done=function(){
